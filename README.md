@@ -527,6 +527,7 @@ Independent research by **Christopher Woodyard · Vers3Dynamics**. Released unde
 the [MIT License](LICENSE). Contributions should preserve archived findings,
 record provenance, and test new scientific claims against fresh evidence.
 See [contribution standards](CONTRIBUTING.md).
+To cite TRIAD, use [CITATION.cff](CITATION.cff); GitHub shows it as "Cite this repository".
 
 ---
 

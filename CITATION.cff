@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "TRIAD: when should a system refuse to answer?"
+message: >-
+  If you use TRIAD or its archived results, please cite it as below and name
+  the commit you used. The established selective-risk metric it implements is
+  described in the NIST AI Metrology Center community submission at
+  https://github.com/usnistgov/ai-metrology-submissions/pull/24; that
+  submission is not NIST validation or endorsement of TRIAD.
+type: software
+authors:
+  - family-names: "Woodyard"
+    given-names: "Christopher"
+    affiliation: "Vers3Dynamics"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/topherchris420/triad"
+keywords:
+  - selective prediction
+  - abstention
+  - refusal-policy certification
+  - selective risk
+  - risk-coverage
+  - AI metrology
+  - reproducibility
+abstract: >-
+  An open Rust research instrument for selective prediction, refusal-policy
+  certification and causal sensor diagnostics. It evaluates saved predictions
+  for coverage and accepted-error risk, certifies a fixed refusal policy under
+  declared assumptions, assesses claims against supplied evidence, and replays
+  sensor captures one frame at a time. Certification gains are supported by a
+  pre-registered simulation. Additional warning and evidence rules have not
+  established an advantage over strong existing practice, and the capacitive
+  sensor model failed its numerical readiness gates.

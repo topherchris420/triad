@@ -6,14 +6,14 @@
   "status_note": "The producer (QNP) fixed the targets and candidate thresholds in its own script before this certification ran, and TRIAD's method was chosen here before computing. But the forecasts' miss counts were already visible in QNP's reanalysis, and the hardware data had been analysed before. The result is evidence about this pipeline, not a confirmatory test of the forecaster.",
   "producer": {
     "repository": "topherchris420/quantum-noise-profiler",
-    "commit": "601e837f0a24f6d716e30c334d76ff1040fb5ebb",
+    "commit": "2701a53c744b49f96d227883532e0b3c0103a064",
     "path": "docs/evidence/triad-request-fez.json",
     "generator": "tools/changepoint_reanalysis.py",
     "source_run_id": "V03_P_pilot-20261013T234830-220ff3"
   },
   "input": {
     "path": "results/qnp-fez-certify-v1/request.json",
-    "sha256": "73d12fb1497e818d9c96e065c4e466d6b5fa9523598f734b52a3218a8609fe47"
+    "sha256": "c89f00495ce8ab8e0552b24eb4d5d8676e646b81b9433cc81aec7633607e5215"
   },
   "unit_mapping": {
     "sequence": "one readout-error series (qubit and prepared state) on ibm_fez",

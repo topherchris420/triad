@@ -39,4 +39,4 @@ Plug-in sequence counts from TRIAD's planner formula, for the observed operating
 - **trustworthy labels:** met: a miss is computed from recorded counts, not from a judgement
 - **deployment population:** not met: one device, one two-hour session
 
-Producer: `topherchris420/quantum-noise-profiler` at `601e837f0a24`, `docs/evidence/triad-request-fez.json`. Input SHA-256 `73d12fb1497e818d9c96e065c4e466d6b5fa9523598f734b52a3218a8609fe47`.
+Producer: `topherchris420/quantum-noise-profiler` at `2701a53c744b`, `docs/evidence/triad-request-fez.json`. Input SHA-256 `c89f00495ce8ab8e0552b24eb4d5d8676e646b81b9433cc81aec7633607e5215`.

@@ -126,7 +126,7 @@
   ],
   "frames_per_sequence": 11,
   "independent_sequences": 10,
-  "input_sha256": "73d12fb1497e818d9c96e065c4e466d6b5fa9523598f734b52a3218a8609fe47",
+  "input_sha256": "c89f00495ce8ab8e0552b24eb4d5d8676e646b81b9433cc81aec7633607e5215",
   "method": "hoeffding-bentkus",
   "method_id": "qnp.changepoint-forecast.v1:h=0.1:interval=0.90:score=instability(3)",
   "planning": [
@@ -144,14 +144,14 @@
     }
   ],
   "producer": {
-    "commit": "601e837f0a24f6d716e30c334d76ff1040fb5ebb",
+    "commit": "2701a53c744b49f96d227883532e0b3c0103a064",
     "generator": "tools/changepoint_reanalysis.py",
     "path": "docs/evidence/triad-request-fez.json",
     "repository": "topherchris420/quantum-noise-profiler",
     "source_run_id": "V03_P_pilot-20261013T234830-220ff3"
   },
   "protocol": "qnp-fez-certify-v1",
-  "protocol_sha256": "f2410196a4b7c8751925f03346b14ec146955da2482b039c01c6eb9da4534f38",
+  "protocol_sha256": "2d6917978275f1b0a89cefe896bab7ca9275e3b3832cfdb2dfda700cf0e1f364",
   "refusal_reasons": [
     "no candidate's risk test rejected"
   ],

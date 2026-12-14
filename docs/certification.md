@@ -175,7 +175,7 @@ future protocol should probe stronger clustering, nulls closer to α and looser
 
 The Quantum Noise Profiler (QNP) forecasts each next readout batch on a quantum
 processor and scores its own confidence. Its
-[change-point reanalysis](https://github.com/topherchris420/quantum-noise-profiler/blob/601e837f0a24f6d716e30c334d76ff1040fb5ebb/docs/CHANGEPOINT_REANALYSIS.md)
+[change-point reanalysis](https://github.com/topherchris420/quantum-noise-profiler/blob/2701a53c744b49f96d227883532e0b3c0103a064/docs/CHANGEPOINT_REANALYSIS.md)
 of the recorded IBM Fez pilot exports those forecasts as a `certify-abstention`
 request. TRIAD's question is whether forecasts with a low instability score miss
 their 90% interval at most 15% of the time while keeping at least half of them.

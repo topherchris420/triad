@@ -1,0 +1,169 @@
+{
+  "assumptions_violated": [
+    "independent_sequences"
+  ],
+  "candidates": [
+    {
+      "accepted_frames": 78,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.20127501983515045,
+      "observed_conditional_error": 0.1794871794871795,
+      "observed_coverage": 0.7090909090909091,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.1
+    },
+    {
+      "accepted_frames": 81,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.22149439942573007,
+      "observed_conditional_error": 0.1728395061728395,
+      "observed_coverage": 0.7363636363636363,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.2
+    },
+    {
+      "accepted_frames": 81,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.22149439942573007,
+      "observed_conditional_error": 0.1728395061728395,
+      "observed_coverage": 0.7363636363636363,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.3
+    },
+    {
+      "accepted_frames": 83,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.2357034774914431,
+      "observed_conditional_error": 0.1686746987951807,
+      "observed_coverage": 0.7545454545454545,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.4
+    },
+    {
+      "accepted_frames": 83,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.2357034774914431,
+      "observed_conditional_error": 0.1686746987951807,
+      "observed_coverage": 0.7545454545454545,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.5
+    },
+    {
+      "accepted_frames": 84,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.24304062180617672,
+      "observed_conditional_error": 0.16666666666666666,
+      "observed_coverage": 0.7636363636363637,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.6
+    },
+    {
+      "accepted_frames": 84,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.24304062180617672,
+      "observed_conditional_error": 0.16666666666666666,
+      "observed_coverage": 0.7636363636363637,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.7
+    },
+    {
+      "accepted_frames": 85,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.2505399318771676,
+      "observed_conditional_error": 0.16470588235294117,
+      "observed_coverage": 0.7727272727272727,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.8
+    },
+    {
+      "accepted_frames": 86,
+      "accepted_incorrect_frames": 14,
+      "coverage_certified": false,
+      "coverage_lower_bound": 0.2582073582063503,
+      "observed_conditional_error": 0.16279069767441862,
+      "observed_coverage": 0.7818181818181819,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 0.9
+    },
+    {
+      "accepted_frames": 110,
+      "accepted_incorrect_frames": 17,
+      "coverage_certified": true,
+      "coverage_lower_bound": 0.5492802716530587,
+      "observed_conditional_error": 0.15454545454545454,
+      "observed_coverage": 1.0,
+      "qualifies": false,
+      "risk_certified": false,
+      "risk_p_value": 1.0,
+      "threshold": 1.0
+    }
+  ],
+  "frames_per_sequence": 11,
+  "independent_sequences": 10,
+  "input_sha256": "c89f00495ce8ab8e0552b24eb4d5d8676e646b81b9433cc81aec7633607e5215",
+  "method": "hoeffding-bentkus",
+  "method_id": "qnp.changepoint-forecast.v1:h=0.1:interval=0.90:score=instability(3)",
+  "planning": [
+    {
+      "conditional_error": 0.1794871794871795,
+      "coverage": 0.7090909090909091,
+      "hoeffding_bentkus_sequences": null,
+      "name": "observed"
+    },
+    {
+      "conditional_error": 0.1,
+      "coverage": 0.7090909090909091,
+      "hoeffding_bentkus_sequences": 1132,
+      "name": "nominally calibrated forecaster"
+    }
+  ],
+  "producer": {
+    "commit": "2701a53c744b49f96d227883532e0b3c0103a064",
+    "generator": "tools/changepoint_reanalysis.py",
+    "path": "docs/evidence/triad-request-fez.json",
+    "repository": "topherchris420/quantum-noise-profiler",
+    "source_run_id": "V03_P_pilot-20261013T234830-220ff3"
+  },
+  "protocol": "qnp-fez-certify-v1",
+  "protocol_sha256": "2d6917978275f1b0a89cefe896bab7ca9275e3b3832cfdb2dfda700cf0e1f364",
+  "refusal_reasons": [
+    "no candidate's risk test rejected"
+  ],
+  "schema_version": "triad-external-certification-summary-1",
+  "status": "refused",
+  "supports_deployment_claim": false,
+  "targets": {
+    "delta": 0.05,
+    "maximum_accepted_error_rate": 0.15,
+    "minimum_coverage": 0.5,
+    "per_test_delta": 0.0025
+  },
+  "threshold": null,
+  "verified_by": "scripts/verify-certify.py recompute (standard library, written separately from src/certify.rs)"
+}

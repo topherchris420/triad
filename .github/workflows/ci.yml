@@ -137,6 +137,7 @@ jobs:
           python -c "import json; c = json.load(open('results/ci-portable/certificate.json')); assert c['status'] == 'refused' and c['threshold'] is None, 'demo must refuse'"
           python scripts/verify-certify.py --random 60
           python scripts/verify-certify.py --study results/certify-v1/report.json
+          python scripts/certify-external.py experiments/qnp-fez-certify-v1.json --triad target/release/triad
       - name: Replay the Milestone 9 certification simulation exactly
         # Platform libm may differ in the last bit; the exact replay is pinned to Linux.
         if: runner.os == 'Linux'

@@ -164,6 +164,8 @@ power calculation**. See the [method, assumptions, and proof](docs/certification
 and the [input contract](docs/portable-adoption.md#a-conservative-abstention-on-independent-sequences).
 The [Milestone 9 study](#milestone-9-certifying-refusal-with-far-less-data) measures
 the data requirements under a frozen simulation protocol.
+The [first attempt on real hardware data](docs/certification.md#first-attempt-on-real-hardware-data-refused),
+certifying the Quantum Noise Profiler's readout forecasts from IBM Fez, was refused.
 
 ## The measurement at the center
 

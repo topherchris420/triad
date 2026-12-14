@@ -171,6 +171,49 @@ invalidity matters in practice, and it does not show that it is harmless. A
 future protocol should probe stronger clustering, nulls closer to α and looser
 δ before claiming either.
 
+## First attempt on real hardware data: refused
+
+The Quantum Noise Profiler (QNP) forecasts each next readout batch on a quantum
+processor and scores its own confidence. Its
+[change-point reanalysis](https://github.com/topherchris420/quantum-noise-profiler/blob/601e837f0a24f6d716e30c334d76ff1040fb5ebb/docs/CHANGEPOINT_REANALYSIS.md)
+of the recorded IBM Fez pilot exports those forecasts as a `certify-abstention`
+request. TRIAD's question is whether forecasts with a low instability score miss
+their 90% interval at most 15% of the time while keeping at least half of them.
+
+[Protocol](../experiments/qnp-fez-certify-v1.json) ·
+[vendored request](../results/qnp-fez-certify-v1/request.json) ·
+[report](../results/qnp-fez-certify-v1/report.md) ·
+[summary](../results/qnp-fez-certify-v1/summary.json)
+
+**Result: refused.** At every candidate threshold the observed accepted-error
+rate (15.5% to 17.9%) is above the 15% target, so no risk test can reject, whatever
+the sample size. At the observed operating point the planner returns "not
+certifiable at any size". If QNP's misses fell to their nominal 10%, a
+certificate would need about 1,100 independent sessions; this request has 10.
+
+This is the intended use: an instrument that grades itself (QNP's instability
+score) is checked by one that does not. The refusal points at the cause QNP's
+reanalysis already names: its intervals assume binomial noise inside a level
+and are too narrow when readout also jitters.
+
+What this attempt is not:
+
+- **Not independent.** The ten sequences are ten readout series measured in
+  parallel on one device in one two-hour session. TRIAD's guarantee assumes
+  independent sequences, so even a `ready` status would not have supported a
+  deployment claim. The [summary](../results/qnp-fez-certify-v1/summary.json)
+  records the violated assumption beside the status.
+- **Not preregistered.** The targets were fixed in QNP's script before TRIAD
+  ran, but the forecast misses were already visible.
+- **Not a test of TRIAD's method.** It shows the pipeline between two lab
+  instruments works end to end and fails closed.
+
+`python scripts/certify-external.py experiments/qnp-fez-certify-v1.json`
+re-derives the summary and report from the vendored request, after checking its
+SHA-256 against the protocol. With `--triad target/release/triad` it also runs
+`certify-abstention` and `plan-certification` and requires agreement, as CI does.
+`tests/certify.rs` checks the same refusal from Rust.
+
 ## Limits
 
 - Results are simulations under the methods' own assumptions: independent,
@@ -184,8 +227,10 @@ future protocol should probe stronger clustering, nulls closer to α and looser
 - Bonferroni over `2K` tests is simple but conservative. Fixed-sequence or
   graph-based testing (as in Learn then Test) could do better when the candidate
   ordering is predeclared.
-- No real dataset has been certified with these methods yet. That requires a
-  new frozen protocol and fresh independent sessions.
+- No real dataset has been certified with these methods yet. The first attempt
+  on real hardware data, below, was refused, and its sequences were not
+  independent. A certificate still requires a new frozen protocol and fresh
+  independent sessions.
 
 ## Verification
 

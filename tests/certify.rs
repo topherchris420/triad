@@ -388,3 +388,32 @@ fn certification_cli_contracts() {
         .unwrap();
     assert!(help.status.success() && !help.stdout.is_empty());
 }
+
+fn read_json<T: serde::de::DeserializeOwned>(path: &str) -> T {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    serde_json::from_slice(&std::fs::read(root.join(path)).unwrap()).unwrap()
+}
+
+/// The first certification attempted on real hardware data (QNP's forecasts on
+/// IBM Fez) is refused because the observed accepted-error rate exceeds the
+/// target, and the committed summary matches the Rust certificate.
+#[test]
+fn first_hardware_request_is_refused_on_risk() {
+    use triad::abstention::FitRequest;
+    let request: FitRequest = read_json("results/qnp-fez-certify-v1/request.json");
+    let cert = certify(&request.spec, &request.sequences, Method::HoeffdingBentkus).unwrap();
+    assert_eq!(cert.status, PolicyStatus::Refused);
+    assert!(cert.threshold.is_none());
+    assert!(cert.candidates.iter().all(|c| !c.risk_certified));
+    let summary: serde_json::Value = read_json("results/qnp-fez-certify-v1/summary.json");
+    assert_eq!(summary["status"], "refused");
+    let rows = summary["candidates"].as_array().unwrap();
+    assert_eq!(rows.len(), cert.candidates.len());
+    for (c, s) in cert.candidates.iter().zip(rows) {
+        let p = s["risk_p_value"].as_f64().unwrap();
+        let bound = s["coverage_lower_bound"].as_f64().unwrap();
+        assert!(close(c.risk_p_value.unwrap(), p, 1e-9));
+        assert!(close(c.coverage_lower_bound.unwrap(), bound, 1e-9));
+        assert_eq!(c.qualifies, s["qualifies"].as_bool().unwrap());
+    }
+}

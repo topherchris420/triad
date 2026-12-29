@@ -1,12 +1,20 @@
-# TRIAD
+<h1 align="center">TRIAD</h1>
 
-**When should a system refuse to answer?**
+<p align="center"><strong>When should a system refuse to answer?</strong></p>
 
-*An open Rust research instrument for selective prediction, refusal-policy
-certification, and causal sensor diagnostics.*
+<p align="center">An open Rust research instrument for selective prediction, refusal-policy<br>
+certification, and causal sensor diagnostics.</p>
 
-[![Rust verification](https://github.com/topherchris420/triad/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/topherchris420/triad/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0B5D63.svg)](LICENSE)
+<p align="center">
+  <a href="#start-with-the-evidence"><strong>Start with the evidence</strong></a> ·
+  <a href="#causal-capture-stream-diagnostics">Capture streams</a> ·
+  <a href="#certify-a-refusal-policy">Certification</a> ·
+  <a href="#the-research-arc-machine-checked">Findings</a> ·
+  <a href="#reproduction-and-evidence-preservation">Reproduction</a> ·
+  <a href="#evidence-map">Evidence map</a>
+</p>
+
+<p align="center"><a href="https://github.com/topherchris420/triad/actions/workflows/ci.yml">Rust verification</a> · <a href="LICENSE">MIT license</a></p>
 
 A useful prediction system needs to know how often its accepted answers are wrong,
 how much evidence supports its refusal policy, and when its measurements have
@@ -23,13 +31,6 @@ Additional warning and evidence rules have not established an advantage over str
 existing practice. The sensor model failed numerical readiness gates; hardware
 performance remains unvalidated. Capture-stream features are an engineering
 component tested on synthetic inputs, with no validated refusal rule yet.
-
-[Quickstart](#start-with-the-evidence) ·
-[Capture streams](#causal-capture-stream-diagnostics) ·
-[Certification](#certify-a-refusal-policy) ·
-[Findings](#the-research-arc-machine-checked) ·
-[Reproduction](#reproduction-and-evidence-preservation) ·
-[Evidence map](#evidence-map)
 
 ## What you can use
 
